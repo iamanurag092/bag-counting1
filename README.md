@@ -1,41 +1,38 @@
-📦 Bag Counting System Using Computer Vision
 
-A high-performance Bag Counting System built using YOLO Object Detection and Tracking Algorithms (SORT / ByteTracker).
-Supports video files, webcams, and RTSP CCTV/IP camera streams — fully tested for real-world deployment.
+# 📦 Bag Counting System Using Computer Vision
 
-🚀 Features
+A high-performance **Bag Counting System** built using **YOLO Object Detection** and **Tracking Algorithms** (SORT / ByteTracker).  
+Supports **video files**, **webcams**, and **RTSP CCTV/IP camera streams** — fully tested in real-world environments.
 
-⚡ Real-time YOLO-based Bag Detection
+---
 
-🎯 Multi-object Tracking (SORT / ByteTracker)
+## 🚀 Features
 
-📡 RTSP Stream Support (Tested in live environment)
+- Real-time YOLO-based detection  
+- Multi-object tracking (SORT / ByteTracker)  
+- **RTSP Stream Support (Tested)**  
+- Unique ID assignment prevents double counting  
+- Works with CCTV / IP Cameras / NVR  
+- Saves output video  
+- Optional CSV/JSON analytics  
+- Homography calibration supported  
 
-🔁 Prevents Double Counting using Unique Track IDs
+---
 
-🎥 Works with CCTV, NVR, and IP Cameras
+## 🛠️ Tech Stack
 
-💾 Saves processed output as MP4
+- Python 3.x  
+- OpenCV  
+- Ultralytics YOLO  
+- SORT / ByteTracker  
+- NumPy  
+- (Optional) Flask dashboard  
 
-📊 Optional CSV/JSON analytics
+---
 
-📐 Homography calibration supported
+## 📁 Project Structure
 
-🛠️ Tech Stack
-
-Python 3.x
-
-OpenCV
-
-Ultralytics YOLO
-
-SORT / ByteTracker
-
-NumPy
-
-Optional: Flask (Dashboard Integration)
-
-📁 Project Structure
+```
 bag-counting1/
 │
 ├── src/
@@ -55,93 +52,123 @@ bag-counting1/
 │   └── counted_output.mp4
 │
 └── README.md
+```
 
-🔧 Installation
-1️⃣ Clone Repository
+---
+
+## 🔧 Installation
+
+### 1. Clone Repository
+
+```bash
 git clone https://github.com/iamanurag092/bag-counting1.git
 cd bag-counting1
+```
 
-2️⃣ Create Virtual Environment
+### 2. Create Virtual Environment
+
+```bash
 python -m venv venv
-venv\Scripts\activate      # Windows
+venv\Scriptsctivate      # Windows
 source venv/bin/activate   # Linux/Mac
+```
 
-3️⃣ Install Dependencies
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-▶️ Running the Project
-🎞️ 1. Run on a Video File
+---
+
+# ▶️ Running the Project
+
+## 1. Run on a Video File
+
+```bash
 python src/main.py --input input/sample_video.mp4 --output output/result.mp4
+```
 
-🎥 2. Run on Webcam
+---
+
+## 2. Run on Webcam
+
+```bash
 python src/main.py --cam 0
+```
 
-📡 3. Run on RTSP Stream (Tested & Stable)
+---
+
+## 3. Run on RTSP Stream (Tested)
+
+```bash
 python src/main.py --rtsp "rtsp://username:password@192.168.1.10:554/stream"
+```
 
-✔ RTSP Testing Notes
+### RTSP Testing Notes
 
-Works with Hikvision, Dahua, Uniview, TP-Link, Generic NVRs
+- Tested with Hikvision, Dahua, Uniview, TP-Link, generic NVR  
+- Handles typical RTSP delay (2–5 s)  
+- Stable 20–30 FPS  
+- Supports H.264 and H.265  
+- Auto-reconnect based on implementation  
 
-Handles normal 2–5 sec RTSP delay
+---
 
-Stable at 20–30 FPS depending on hardware
+# 🧠 How It Works
 
-Supports H.264 and H.265
+### 1. YOLO Detection
 
-Reconnect logic works depending on your setup
+Detects bags per frame with bounding boxes and confidence scores.
 
-🧠 How It Works
-🟥 1. YOLO Object Detection
+### 2. Tracking
 
-Detects bags in each frame with bounding boxes + class confidence.
+ByteTracker/SORT assigns **unique IDs** to each detected bag.
 
-🟦 2. Tracking (SORT / ByteTracker)
+### 3. Counting
 
-Each detected bag receives a unique ID, enabling accurate counting.
+Tracked IDs crossing a **virtual line** increment count.  
+Homography improves accuracy for perspective-heavy scenes.
 
-🟩 3. Counting Logic
+---
 
-Objects crossing a defined virtual line/zone increment the count.
-Homography calibration ensures consistent geometric evaluation.
+## 📈 Use Cases
 
-📈 Use Cases
+- Retail checkout counters  
+- Airport baggage movement  
+- Warehouse bag/box flow  
+- Factory conveyor analysis  
+- Retail surveillance  
 
-Retail checkout bag monitoring
+---
 
-Airport baggage flow tracking
+## ✨ Example Output
 
-Warehouse bag/box inventory movement
+- **Total bags counted:** 27  
+- **Output video stored in:** `/output`  
+- **Processing speed:** 20–30 FPS (hardware dependent)  
 
-Factory production line analytics
+---
 
-Surveillance analytics for retail stores
+## 📌 Future Enhancements
 
-✨ Example Output
+- [ ] Flask dashboard for web interface  
+- [ ] Live analytics and reporting  
+- [ ] Cloud deployment (AWS / Azure / Vultr)  
+- [ ] Improved RTSP auto-reconnect functionality  
+- [ ] WebRTC for low-latency streaming  
 
-Total Bags Counted: 27
+---
 
-Output Video: stored in /output
+## 🤝 Contributing
 
-Performance: ~20–30 FPS (hardware dependent)
+Contributions, issues, and pull requests are welcome. Feel free to contribute and improve the system.
 
-📌 Future Improvements
+---
 
- Flask Web Dashboard
+## 🧑‍💻 Author
 
- Real-time graphs + analytics
+**Anurag**  
+GitHub: [@iamanurag092](https://github.com/iamanurag092)
 
- Cloud deployment (AWS / Azure / Vultr)
-
- Enhanced RTSP auto-reconnect
-
- WebRTC streaming
-
-🤝 Contributing
-
-Feel free to open issues or submit pull requests.
-
-🧑‍💻 Author
-
-Anurag
-🔗 GitHub: @iamanurag092
+---
