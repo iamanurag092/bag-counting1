@@ -1,25 +1,25 @@
 📦 Bag Counting System Using Computer Vision
 
-A robust, real-time Bag Counting System built with YOLO object detection and tracking algorithms (SORT / ByteTracker) to accurately count bags from video files, live webcams, and RTSP camera streams.
-Perfect for retail analytics, warehouses, inventory monitoring, and automated surveillance systems.
+A high-performance Bag Counting System built using YOLO Object Detection and Tracking Algorithms (SORT / ByteTracker).
+Supports video files, webcams, and RTSP CCTV/IP camera streams — fully tested for real-world deployment.
 
 🚀 Features
 
-RTSP Stream Support — fully tested and stable
+⚡ Real-time YOLO-based Bag Detection
 
-Real-time Bag Detection using YOLO
+🎯 Multi-object Tracking (SORT / ByteTracker)
 
-Accurate Multi-object Tracking (SORT / ByteTracker)
+📡 RTSP Stream Support (Tested in live environment)
 
-Prevents Double Counting with unique track IDs
+🔁 Prevents Double Counting using Unique Track IDs
 
-Supports CCTV, IP Cameras, NVR Systems
+🎥 Works with CCTV, NVR, and IP Cameras
 
-Video, Webcam, & RTSP Inputs
+💾 Saves processed output as MP4
 
-Export Results to Video / CSV
+📊 Optional CSV/JSON analytics
 
-Homography-based calibration support (if enabled)
+📐 Homography calibration supported
 
 🛠️ Tech Stack
 
@@ -27,13 +27,13 @@ Python 3.x
 
 OpenCV
 
-YOLO (Ultralytics)
+Ultralytics YOLO
 
-SORT or ByteTracker
+SORT / ByteTracker
 
 NumPy
 
-Optional: Flask (for dashboard integration)
+Optional: Flask (Dashboard Integration)
 
 📁 Project Structure
 bag-counting1/
@@ -63,93 +63,85 @@ cd bag-counting1
 
 2️⃣ Create Virtual Environment
 python -m venv venv
-venv\Scripts\activate  # Windows
-source venv/bin/activate  # Linux/Mac
+venv\Scripts\activate      # Windows
+source venv/bin/activate   # Linux/Mac
 
 3️⃣ Install Dependencies
 pip install -r requirements.txt
 
 ▶️ Running the Project
-📌 1. Run on a Video File
+🎞️ 1. Run on a Video File
 python src/main.py --input input/sample_video.mp4 --output output/result.mp4
 
-📌 2. Run on Webcam
+🎥 2. Run on Webcam
 python src/main.py --cam 0
 
-📌 3. Run on RTSP Stream (Tested)
-
-The system has been tested using real-world RTSP CCTV/IP camera streams.
-Example usage:
-
+📡 3. Run on RTSP Stream (Tested & Stable)
 python src/main.py --rtsp "rtsp://username:password@192.168.1.10:554/stream"
 
-Notes from actual RTSP testing:
+✔ RTSP Testing Notes
 
-Handles typical 2–5 sec network latency.
+Works with Hikvision, Dahua, Uniview, TP-Link, Generic NVRs
 
-Automatically reconnects if RTSP stream drops (depends on your error handling).
+Handles normal 2–5 sec RTSP delay
 
-Works with Hikvision, Dahua, Uniview, TP-Link, and NVR RTSP channels.
+Stable at 20–30 FPS depending on hardware
 
-Stable at 20–30 FPS depending on GPU/CPU.
+Supports H.264 and H.265
 
-Supports both H264 and H265 RTSP feeds.
+Reconnect logic works depending on your setup
 
-🧠 How the System Works
-1️⃣ Object Detection
+🧠 How It Works
+🟥 1. YOLO Object Detection
 
-YOLO detects bags in each frame providing bounding boxes & confidence scores.
+Detects bags in each frame with bounding boxes + class confidence.
 
-2️⃣ Object Tracking
+🟦 2. Tracking (SORT / ByteTracker)
 
-SORT/ByteTracker assigns a unique ID to each bag.
-This ensures the system does not count the same bag multiple times.
+Each detected bag receives a unique ID, enabling accurate counting.
 
-3️⃣ Counting Mechanism
+🟩 3. Counting Logic
 
-A virtual line/zone is defined.
-
-When a tracked bag crosses this zone, the count increments.
-
-Homography calibration ensures accurate movement measurement (optional).
+Objects crossing a defined virtual line/zone increment the count.
+Homography calibration ensures consistent geometric evaluation.
 
 📈 Use Cases
 
-Retail bag counting at counters
+Retail checkout bag monitoring
 
-Airport baggage monitoring
+Airport baggage flow tracking
 
-Warehouse inventory bag/box tracking
+Warehouse bag/box inventory movement
 
-Industrial automation belt tracking
+Factory production line analytics
 
-Surveillance analytics for stores
+Surveillance analytics for retail stores
 
 ✨ Example Output
 
 Total Bags Counted: 27
 
-Processed Video: Saved in output/
+Output Video: stored in /output
 
-FPS: ≈ 20–30 depending on hardware and RTSP latency
+Performance: ~20–30 FPS (hardware dependent)
 
-📌 TODO
+📌 Future Improvements
 
  Flask Web Dashboard
 
- Real-time Graphs + Analytics
+ Real-time graphs + analytics
 
- Cloud Deployment (AWS / Azure / Vultr)
+ Cloud deployment (AWS / Azure / Vultr)
 
- RTSP auto-reconnect logic
+ Enhanced RTSP auto-reconnect
 
- WebRTC streaming support
+ WebRTC streaming
 
 🤝 Contributing
 
-Contributions, issues, and pull requests are welcome.
+Feel free to open issues or submit pull requests.
 
 🧑‍💻 Author
 
 Anurag
-GitHub: @iamanurag092
+🔗 GitHub: @iamanurag092
